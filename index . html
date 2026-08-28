@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CloudCore — Your Digital World, Connected</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#14213D;
+    --ink-2:#0E1830;
+    --paper:#F6F2E9;
+    --paper-2:#EFE9DA;
+    --amber:#E3A008;
+    --amber-2:#C88A00;
+    --teal:#2E6F6E;
+    --text-dark:#1B1F2A;
+    --muted:#8A8368;
+    --muted-light:rgba(255,255,255,0.62);
+    --line:rgba(27,31,42,0.12);
+    --line-light:rgba(255,255,255,0.16);
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--text-dark);
+    font-family:'Inter',sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3{
+    font-family:'Fraunces',serif;
+    margin:0;
+    line-height:1.08;
+  }
+  .mono{font-family:'IBM Plex Mono',monospace;}
+  a{color:inherit;text-decoration:none;}
+  .wrap{
+    max-width:1080px;
+    margin:0 auto;
+    padding:0 28px;
+  }
+  section{padding:88px 0;}
+  @media (max-width:640px){ section{padding:56px 0;} }
+
+  /* ---------- reveal on scroll ---------- */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+  @media (prefers-reduced-motion:reduce){
+    .reveal{opacity:1; transform:none; transition:none;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- nav ---------- */
+  nav{
+    position:sticky; top:0; z-index:40;
+    background:rgba(20,33,61,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line-light);
+  }
+  .nav-inner{
+    max-width:1080px; margin:0 auto; padding:16px 28px;
+    display:flex; align-items:center; justify-content:space-between;
+  }
+  .brand{
+    color:var(--paper);
+    font-family:'Fraunces',serif;
+    font-weight:700;
+    font-size:20px;
+    letter-spacing:0.2px;
+  }
+  .brand .dot{color:var(--amber);}
+  .nav-links{display:flex; gap:26px;}
+  .nav-links a{
+    color:var(--muted-light);
+    font-size:14px;
+    font-weight:500;
+    transition:color .2s ease;
+  }
+  .nav-links a:hover{color:var(--paper);}
+  @media (max-width:640px){ .nav-links{display:none;} }
+
+  /* ---------- hero ---------- */
+  .hero{
+    background:
+      radial-gradient(1100px 480px at 85% -10%, rgba(227,160,8,0.16), transparent 60%),
+      linear-gradient(180deg, var(--ink) 0%, var(--ink-2) 100%);
+    color:var(--paper);
+    padding:96px 0 80px;
+  }
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px;
+    letter-spacing:0.06em;
+    color:var(--amber);
+    background:rgba(227,160,8,0.1);
+    border:1px solid rgba(227,160,8,0.35);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:26px;
+  }
+  .eyebrow .cursor{
+    display:inline-block; width:7px; height:14px; background:var(--amber);
+    animation:blink 1.1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+  .hero h1{
+    font-size:clamp(34px, 6vw, 58px);
+    font-weight:600;
+    max-width:13ch;
+  }
+  .hero h1 em{
+    font-style:normal;
+    color:var(--amber);
+  }
+  .hero p.lead{
+    margin-top:22px;
+    font-size:17px;
+    line-height:1.65;
+    color:var(--muted-light);
+    max-width:46ch;
+  }
+  .hero-ctas{
+    margin-top:34px;
+    display:flex; flex-wrap:wrap; gap:14px;
+  }
+  .btn{
+    display:inline-flex; align-items:center; gap:10px;
+    padding:13px 22px;
+    border-radius:8px;
+    font-weight:600;
+    font-size:14.5px;
+    border:1px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease, border-color .15s ease;
+  }
+  .btn:hover{transform:translateY(-2px);}
+  .btn-primary{background:var(--amber); color:var(--ink);}
+  .btn-primary:hover{background:var(--amber-2); box-shadow:0 10px 24px rgba(227,160,8,0.25);}
+  .btn-ghost{background:transparent; color:var(--paper); border-color:var(--line-light);}
+  .btn-ghost:hover{border-color:var(--paper);}
+  .btn svg{width:17px; height:17px;}
+
+  /* ---------- signature: before/after ---------- */
+  .signature{background:var(--paper);}
+  .sig-head{max-width:56ch; margin-bottom:44px;}
+  .sig-head .kicker{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:12.5px; letter-spacing:0.06em; color:var(--teal); font-weight:500;
+    text-transform:uppercase;
+  }
+  .sig-head h2{
+    font-size:clamp(24px,3.6vw,32px);
+    margin-top:10px;
+    font-weight:600;
+  }
+  .sig-head p{
+    margin-top:12px;
+    color:var(--muted);
+    line-height:1.6;
+    font-size:15.5px;
+  }
+  .doc-toggle{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:14px;
+    overflow:hidden;
+    box-shadow:0 18px 40px rgba(27,31,42,0.08);
+  }
+  .doc-toggle-bar{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 20px;
+    background:var(--paper-2);
+    border-bottom:1px solid var(--line);
+  }
+  .doc-toggle-bar .fname{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13px;
+    color:var(--muted);
+  }
+  .switch{
+    display:inline-flex; background:rgba(27,31,42,0.06); border-radius:999px; padding:3px;
+  }
+  .switch button{
+    font-family:'Inter',sans-serif;
+    font-size:13px; font-weight:600;
+    padding:7px 16px; border-radius:999px; border:none; background:transparent; cursor:pointer;
+    color:var(--muted);
+    transition:background .2s ease, color .2s ease;
+  }
+  .switch button.active{background:var(--ink); color:var(--paper);}
+  .doc-body{padding:26px 26px 30px; min-height:210px; position:relative;}
+  .doc-state{display:none;}
+  .doc-state.active{display:block;}
+  .messy-line{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:13.5px;
+    color:#6b6455;
+    background:#f1ede2;
+    border:1px dashed #cfc7b0;
+    padding:8px 10px;
+    margin-bottom:9px;
+    border-radius:4px;
+    transform:rotate(-0.4deg);
+  }
+  .messy-line:nth-child(2){transform:rotate(0.3deg);}
+  .messy-line:nth-child(3){transform:rotate(-0.2deg); width:78%;}
+  .clean-row{
+    display:grid; grid-template-columns:1.4fr 1fr 1fr;
+    font-size:13.5px;
+    padding:10px 12px;
+    border-bottom:1px solid var(--line);
+    align-items:center;
+  }
+  .clean-row.head{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:11.5px; letter-spacing:0.04em; text-transform:uppercase;
+    color:var(--muted); font-weight:500; border-bottom:2px solid var(--ink);
+  }
+  .clean-row.head span:last-child, .clean-row:not(.head) span:last-child{text-align:right;}
+  .badge-ok{
+    display:inline-flex; align-items:center; gap:6px;
+    color:var(--teal); font-weight:600; font-size:12.5px; margin-top:14px;
+  }
+
+  /* ---------- services ---------- */
+  .services{background:var(--paper-2);}
+  .section-head{max-width:60ch; margin-bottom:40px;}
+  .section-head .kicker{
+    font-family:'IBM Plex Mono',monospace; font-size:12.5px; letter-spacing:0.06em; color:var(--amber-2); text-transform:uppercase; font-weight:500;
+  }
+  .section-head h2{font-size:clamp(24px,3.6vw,32px); margin-top:10px; font-weight:600;}
+  .section-head p{margin-top:12px; color:var(--muted); line-height:1.6; font-size:15.5px;}
+  .card-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
+    gap:16px;
+  }
+  .s-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:12px;
+    padding:22px;
+    transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  }
+  .s-card:hover{transform:translateY(-4px); box-shadow:0 16px 30px rgba(27,31,42,0.08); border-color:rgba(46,111,110,0.3);}
+  .s-card .tag{
+    font-family:'IBM Plex Mono',monospace; font-size:11px; color:var(--teal);
+    background:rgba(46,111,110,0.08); display:inline-block; padding:3px 8px; border-radius:5px; margin-bottom:14px;
+  }
+  .s-card h3{font-size:18px; font-weight:600;}
+  .s-card p{font-size:14px; color:var(--muted); margin-top:8px; line-height:1.55;}
+
+  /* ---------- products ---------- */
+  .products{
+    background:linear-gradient(180deg, var(--ink-2), var(--ink));
+    color:var(--paper);
+  }
+  .products .section-head .kicker{color:var(--amber);}
+  .products .section-head p{color:var(--muted-light);}
+  .p-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:16px;}
+  .p-card{
+    border:1px solid var(--line-light);
+    border-radius:12px;
+    padding:24px;
+    background:rgba(255,255,255,0.03);
+  }
+  .p-card h3{font-size:18px; font-weight:600; color:var(--paper);}
+  .p-card p{font-size:14px; color:var(--muted-light); margin-top:8px; line-height:1.6;}
+  .p-card .price{
+    margin-top:16px; font-family:'IBM Plex Mono',monospace; font-size:12.5px; color:var(--amber);
+  }
+
+  /* ---------- about ---------- */
+  .about{background:var(--paper);}
+  .about-grid{
+    display:grid; grid-template-columns:0.9fr 1.4fr; gap:44px; align-items:center;
+  }
+  @media (max-width:760px){ .about-grid{grid-template-columns:1fr;} }
+  .about-card{
+    background:#fff; border:1px solid var(--line); border-radius:14px; padding:26px;
+    box-shadow:0 18px 40px rgba(27,31,42,0.06);
+  }
+  .avatar-ring{
+    width:64px;height:64px;border-radius:50%;
+    background:linear-gradient(135deg, var(--amber), var(--teal));
+    display:flex;align-items:center;justify-content:center;
+    color:#fff; font-family:'Fraunces',serif; font-weight:700; font-size:22px;
+    margin-bottom:16px;
+  }
+  .about-card .role{font-family:'IBM Plex Mono',monospace; font-size:12px; color:var(--muted); margin-top:4px;}
+  .about-card h3{font-size:20px; margin-top:2px;}
+  .about-copy p{font-size:15.5px; line-height:1.75; color:#3a3f4d; margin:0 0 14px;}
+  .about-copy p:last-child{margin-bottom:0;}
+
+  /* ---------- contact ---------- */
+  .contact{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .contact .section-head .kicker{color:var(--amber);}
+  .contact .section-head p{color:var(--muted-light);}
+  .contact-grid{
+    display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px;
+  }
+  .c-card{
+    display:flex; align-items:center; gap:14px;
+    border:1px solid var(--line-light);
+    border-radius:12px;
+    padding:18px 20px;
+    transition:border-color .18s ease, transform .18s ease, background .18s ease;
+  }
+  .c-card:hover{border-color:var(--amber); transform:translateY(-3px); background:rgba(227,160,8,0.06);}
+  .c-icon{
+    width:40px; height:40px; border-radius:10px;
+    background:rgba(255,255,255,0.06);
+    display:flex; align-items:center; justify-content:center;
+    flex-shrink:0;
+  }
+  .c-icon svg{width:19px; height:19px;}
+  .c-text .label{font-size:11.5px; color:var(--muted-light); font-family:'IBM Plex Mono',monospace;}
+  .c-text .value{font-size:14.5px; font-weight:600; margin-top:2px; word-break:break-word;}
+
+  footer{
+    background:var(--ink-2);
+    color:var(--muted-light);
+    text-align:center;
+    padding:26px 20px;
+    font-size:13px;
+    border-top:1px solid var(--line-light);
+  }
+  footer .brand-mini{font-family:'Fraunces',serif; color:var(--paper); font-weight:600;}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="brand">CloudCore<span class="dot">.</span></div>
+    <div class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow"><span class="cursor"></span> report.docx — ready for submission</div>
+    <h1>Your digital world, <em>connected.</em></h1>
+    <p class="lead">CloudCore turns unfinished reports, messy spreadsheets, and rough assignments into clean, submission-ready work — built for students and job seekers who need it done right, not just done.</p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="https://wa.me/254720501883" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.9 12.1l-.3.5.7 2.6-2.7-.7-.5.3A8 8 0 1 1 12 4Zm-3.4 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3 2.3 3.6 5.7 4.9c2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2c-.2.3-.8 1-1 1.2-.2.2-.4.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.4c.1-.2 0-.4 0-.5s-.6-1.6-.9-2.2c-.2-.6-.4-.5-.6-.5Z"/></svg>
+        Message on WhatsApp
+      </a>
+      <a class="btn btn-ghost" href="#services">See what we do</a>
+    </div>
+  </div>
+</header>
+
+<section class="signature reveal">
+  <div class="wrap">
+    <div class="sig-head">
+      <div class="kicker">What CloudCore actually does</div>
+      <h2>The work you started, finished properly.</h2>
+      <p>Toggle below — this is the difference between what most people submit, and what CloudCore hands back.</p>
+    </div>
+
+    <div class="doc-toggle">
+      <div class="doc-toggle-bar">
+        <span class="fname mono">weekly_sales_report.xlsx</span>
+        <div class="switch">
+          <button id="btn-before" class="active" onclick="setDocState('before')">Before</button>
+          <button id="btn-after" onclick="setDocState('after')">After</button>
+        </div>
+      </div>
+      <div class="doc-body">
+        <div id="state-before" class="doc-state active">
+          <div class="messy-line">jan sales... 4500, 3200,, feb??</div>
+          <div class="messy-line">total = idk need to check formula</div>
+          <div class="messy-line">forgot region column, ask later</div>
+        </div>
+        <div id="state-after" class="doc-state">
+          <div class="clean-row head"><span>Month</span><span>Region</span><span>Total</span></div>
+          <div class="clean-row"><span>January</span><span>Nairobi</span><span>KSh 4,500</span></div>
+          <div class="clean-row"><span>February</span><span>Mombasa</span><span>KSh 3,200</span></div>
+          <div class="badge-ok">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 6 9 17l-5-5"/></svg>
+            Formatted, checked, and ready to send
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="services reveal" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Services</div>
+      <h2>Hire the skill you're missing this week.</h2>
+      <p>No package, no wait time — tell CloudCore what needs doing and get it back done properly.</p>
+    </div>
+    <div class="card-grid">
+      <div class="s-card">
+        <span class="tag mono">.xlsx</span>
+        <h3>Excel &amp; Spreadsheets</h3>
+        <p>Data cleanup, formulas, budgets, and sheets that actually make sense when you open them.</p>
+      </div>
+      <div class="s-card">
+        <span class="tag mono">.docx</span>
+        <h3>Word &amp; Reports</h3>
+        <p>Reports, letters, and write-ups formatted correctly and ready to submit or send.</p>
+      </div>
+      <div class="s-card">
+        <span class="tag mono">.pptx</span>
+        <h3>PowerPoint</h3>
+        <p>Presentations that look prepared — clear structure, clean slides, no last-minute scramble.</p>
+      </div>
+      <div class="s-card">
+        <span class="tag mono">data</span>
+        <h3>Data Entry</h3>
+        <p>Accurate, organized entry work when you have the information but not the time.</p>
+      </div>
+      <div class="s-card">
+        <span class="tag mono">.pdf</span>
+        <h3>Assignments &amp; Formatting</h3>
+        <p>Academic assignments formatted to spec — margins, citations, structure, all handled.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="products reveal" id="products">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Products</div>
+      <h2>Built once. Useful every time.</h2>
+      <p>Ready-made resources for students and job seekers who'd rather start from something finished.</p>
+    </div>
+    <div class="p-grid">
+      <div class="p-card">
+        <h3>Ebooks</h3>
+        <p>Practical guides on digital skills, job readiness, and getting schoolwork done efficiently.</p>
+        <div class="price">MESSAGE FOR AVAILABILITY</div>
+      </div>
+      <div class="p-card">
+        <h3>Templates</h3>
+        <p>CV, report, and presentation templates you can drop your own content straight into.</p>
+        <div class="price">MESSAGE FOR AVAILABILITY</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about reveal" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-card">
+        <div class="avatar-ring">AM</div>
+        <h3>Abshira Mohamed</h3>
+        <div class="role">FOUNDER &amp; CEO — CLOUDCORE</div>
+      </div>
+      <div class="about-copy">
+        <p>CloudCore started as one simple observation: students and job seekers don't need more templates to copy — they need someone reliable to actually finish the report, the spreadsheet, or the assignment sitting on their desk.</p>
+        <p>I'm a student myself, building CloudCore around the digital skills I already use every day — Excel, Word, PowerPoint, and data entry — so the people around me can spend less time stuck and more time moving forward.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact reveal" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="kicker">Get in touch</div>
+      <h2>Send the task. CloudCore handles the rest.</h2>
+      <p>Reach out on whichever platform is easiest for you.</p>
+    </div>
+    <div class="contact-grid">
+      <a class="c-card" href="https://wa.me/254720501883" target="_blank" rel="noopener">
+        <div class="c-icon"><svg viewBox="0 0 24 24" fill="var(--amber)"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 2a8 8 0 0 1 6.9 12.1l-.3.5.7 2.6-2.7-.7-.5.3A8 8 0 1 1 12 4Zm-3.4 4.4c-.2 0-.5 0-.7.3-.3.3-1 1-1 2.4s1 2.8 1.2 3 2.3 3.6 5.7 4.9c2.8 1.1 3.4.9 4 .8.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2c-.2.3-.8 1-1 1.2-.2.2-.4.2-.6.1-.3-.2-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5.3-.4c.1-.2 0-.4 0-.5s-.6-1.6-.9-2.2c-.2-.6-.4-.5-.6-.5Z"/></svg></div>
+        <div class="c-text"><div class="label">WHATSAPP</div><div class="value">+254 720 501 883</div></div>
+      </a>
+      <a class="c-card" href="mailto:abshiramohamed.888@gmail.com">
+        <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></div>
+        <div class="c-text"><div class="label">EMAIL</div><div class="value">abshiramohamed.888@gmail.com</div></div>
+      </a>
+      <a class="c-card" href="https://facebook.com" target="_blank" rel="noopener">
+        <div class="c-icon"><svg viewBox="0 0 24 24" fill="var(--amber)"><path d="M13.5 21v-7.5h2.5l.4-3H13.5V8.4c0-.9.25-1.5 1.6-1.5H16.5V4.3C16.2 4.26 15.2 4.17 14 4.17c-2.4 0-4 1.46-4 4.14V10.5H7.5v3H10V21h3.5Z"/></svg></div>
+        <div class="c-text"><div class="label">FACEBOOK</div><div class="value">Abshira Mohamed</div></div>
+      </a>
+      <a class="c-card" href="https://instagram.com/jannah_amira_1" target="_blank" rel="noopener">
+        <div class="c-icon"><svg viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.3" cy="6.7" r="1"/></svg></div>
+        <div class="c-text"><div class="label">INSTAGRAM</div><div class="value">@jannah_amira_1</div></div>
+      </a>
+      <a class="c-card" href="https://tiktok.com/@askhaprincess1"
